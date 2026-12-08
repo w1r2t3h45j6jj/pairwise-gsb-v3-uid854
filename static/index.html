@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe5">
+  <meta name="description" content="拾页——在本地整理阅读摘录、标签与感想的私人书房。">
+  <title>拾页 · 阅读摘录</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="拾页首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <path d="M7.5 10.5c4.9-1.7 9.9-1.2 14.5 1.5 4.6-2.7 9.6-3.2 14.5-1.5v22c-4.9-1.7-9.9-1.2-14.5 1.5-4.6-2.7-9.6-3.2-14.5-1.5v-22Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M22 12v22M12 17.5c2.5-.3 4.5.2 6.5 1.2M12 22.5c2.5-.3 4.5.2 6.5 1.2M32 17.5c-2.5-.3-4.5.2-6.5 1.2M32 22.5c-2.5-.3-4.5.2-6.5 1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M29.5 8.2c1.9-2.9 4.6-3.1 6.1-2.1-.2 2.5-2 4.8-5.2 5.1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>拾页</strong>
+          <small>READING NOTES</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#/" data-nav="home">摘录</a>
+        <a href="#/tags" data-nav="tags">标签</a>
+        <a href="#/trash" data-nav="trash">回收站</a>
+      </nav>
+
+      <button class="btn btn-primary header-create" type="button" data-action="new-excerpt" aria-label="新建摘录">
+        <span class="plus-icon" aria-hidden="true">+</span>
+        <span>新建摘录</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <div class="route-loader" aria-label="正在加载">
+      <span class="loader-mark"></span>
+      <p>正在翻开书页…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <span class="footer-brand">拾页</span>
+      <span>把打动你的句子，妥帖收好。</span>
+    </div>
+    <p>本地存储 · 由 SQLite 安心保管</p>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>
