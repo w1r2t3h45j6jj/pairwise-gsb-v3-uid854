@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#26241f">
+  <meta name="description" content="拾页——收集、整理并重读你的阅读摘录。一个安静运行在本地的私人阅读库。">
+  <title>拾页 · 阅读摘录库</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#page-content">跳到主要内容</a>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A3.5 3.5 0 0 0 3 22V5.5A2.5 2.5 0 0 1 4 5.5Z"/>
+      <path d="M3 18.5A3.5 3.5 0 0 1 6.5 15H20"/>
+      <path d="M7.5 7h8M7.5 10.5h5"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2v-9Z"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24">
+      <path d="M20.3 13.3 11 22.6 2.4 14a2 2 0 0 1-.6-1.4V4.4A2.4 2.4 0 0 1 4.2 2h8.2c.6 0 1.1.2 1.5.6l6.4 6.3a2.4 2.4 0 0 1 0 4.4Z"/>
+      <circle cx="7.5" cy="7.5" r="1.4"/>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 3h6l1 4H8l1-4ZM6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/>
+      <path d="M10 11v7M14 11v7"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/>
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="7"/>
+      <path d="m16 16 5 5"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="M13.5 5.5 18.5 10.5M4 20l1-5L16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 2Z"/>
+    </symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24">
+      <path d="M4 4v6h6"/>
+      <path d="M5.2 15a8 8 0 1 0 .3-7.5L4 10"/>
+    </symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24">
+      <circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/>
+      <path d="M6 7.5v1A4.5 4.5 0 0 0 10.5 13h3A4.5 4.5 0 0 0 18 8.5v-1M12 13v3.5"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <path d="M8 3v4M16 3v4M3 10h18"/>
+    </symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24">
+      <path d="M9.5 10H5.8A2.8 2.8 0 0 0 3 12.8V16h5.5v-5.4A2.8 2.8 0 0 0 9.5 10ZM20 10h-3.7a2.8 2.8 0 0 0-2.8 2.8V16h5.5v-5.4A2.8 2.8 0 0 0 20 10Z"/>
+      <path d="M3 16c0 3 1.6 5 4.5 5M13.5 16c0 3 1.6 5 4.5 5"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+      <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M6 2h8l5 5v15H6V2Z"/>
+      <path d="M14 2v6h5M9 12h7M9 16h7"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h16m-6-6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2.5c.7 5.7 3.8 8.8 9.5 9.5-5.7.7-8.8 3.8-9.5 9.5-.7-5.7-3.8-8.8-9.5-9.5 5.7-.7 8.8-3.8 9.5-9.5Z"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4 12 5 5L20 6"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 3 2.8 20h18.4L12 3Z"/>
+      <path d="M12 9v5M12 17.5v.1"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3.5 2"/>
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24">
+      <circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>
+    </symbol>
+  </svg>
+
+  <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand-wrap">
+        <a class="brand" href="#/home" aria-label="拾页首页">
+          <span class="brand-mark">
+            <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">拾页</span>
+            <span class="brand-sub">阅读摘录库</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="main-nav">
+        <p class="nav-label">书架</p>
+        <a class="nav-link" href="#/home" data-route="home">
+          <svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>
+          <span>我的摘录</span>
+          <span class="nav-count" id="nav-count">0</span>
+        </a>
+        <a class="nav-link" href="#/tags" data-route="tags">
+          <svg class="icon" aria-hidden="true"><use href="#i-tag"></use></svg>
+          <span>标签整理</span>
+          <span class="nav-count" id="nav-tag-count">0</span>
+        </a>
+        <a class="nav-link" href="#/trash" data-route="trash">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+          <span>回收站</span>
+          <span class="nav-count" id="nav-trash-count" hidden>0</span>
+        </a>
+
+        <p class="nav-label nav-label-second">备份</p>
+        <button class="nav-link nav-link-button" type="button" data-action="export-all">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span>导出 Markdown</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <blockquote class="sidebar-quote">
+          <span class="quote-mark">“</span>
+          阅读是在别人的思想里，<br>认出自己的回声。
+        </blockquote>
+        <div class="storage-badge">
+          <span class="storage-dot"></span>
+          <span>本地保存 · SQLite</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" type="button" data-action="toggle-sidebar" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+          </button>
+          <div class="topbar-context">
+            <span class="topbar-dot"></span>
+            <span id="topbar-title">我的书架</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="button button-quiet topbar-export" type="button" data-action="export-all">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            <span>导出全部</span>
+          </button>
+          <button class="button button-primary" type="button" data-action="new-excerpt" aria-label="新建摘录" title="新建摘录">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+            <span>新建摘录</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page" id="page-content" tabindex="-1">
+        <div class="boot-screen">
+          <span class="loader-ring" aria-hidden="true"></span>
+          <p>正在打开你的书架…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
